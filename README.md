@@ -37,7 +37,7 @@ Part of the **AI Agent Tooling for Hardware & ML Systems** portfolio by [Md Zesu
 
 ## Quick start
 
-Python 3.9+ is required. Benchmarking additionally requires an NVIDIA driver, CUDA-capable GPU, and `nvcc` in `PATH`. Hardware discovery uses the CUDA driver API; `nvidia-smi` is optional host metadata. Install from the checkout or use `./bin/forge` directly:
+Python 3.9+ is required. Python 3.12 is recommended for development. Benchmarking additionally requires an NVIDIA driver, CUDA-capable GPU, and `nvcc` in `PATH`. Hardware discovery uses the CUDA driver API; `nvidia-smi` is optional host metadata. Install from the checkout or use `./bin/forge` directly:
 
 ```bash
 python3 -m pip install .
