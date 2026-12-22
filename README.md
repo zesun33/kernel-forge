@@ -12,7 +12,7 @@ Generate CUDA kernel templates and inspect correctness, timing, and modeled Roof
 
 **What to expect:** CUDA-visible device information; generated templates can then be checked and timed on your GPU.
 
-**Current scope:** A Python CLI with CUDA templates and modeled Roofline analysis. Actual execution requires a CUDA GPU/toolkit; modeled limits are separate from measured timings.
+**Current scope:** The CLI runs CUDA kernels and recomputes rates from stored GEMM and copy samples. Roofline limits remain modeled estimates.
 
 **Start here:** [CLI Quickstart](README.md#quick-start).
 
@@ -139,3 +139,14 @@ CUDA_VISIBLE_DEVICES=4 ./scripts/verify.sh
 ## License
 
 Apache-2.0. Copyright 2026 Md Zesun Ahmed Mia.
+
+## Check previously recorded measurements
+
+From a checkout alongside the two CUDA projects, run these without a GPU.
+
+```sh
+./bin/forge measurements ../cuda-memory-benchmark/results/2026-12-22-rtx-a5000/bandwidth.csv
+./bin/forge measurements ../cuda-gemm-optimization/results/2026-12-22-rtx-a5000/results.json
+```
+
+The importer checks sample counts, positive finite times and reported rates. GEMM records use the upper middle time of even-sized sets, matching the CUDA harness. Copy results use 15 samples per group and count one read and one write per float. The importer trusts the producer's validation flag and cannot infer DRAM traffic from logical bytes.

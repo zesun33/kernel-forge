@@ -169,6 +169,8 @@ def build_parser():
     p_prof.add_argument("--params", nargs="*", default=None, help="Problem dimension parameters")
     p_prof.add_argument("--json", action="store_true", help="Output machine-readable JSON")
 
+    offline = subparsers.add_parser("measurements", help="Check archived GEMM JSON or copy CSV and recompute rates")
+    offline.add_argument("file")
     return parser
 
 
@@ -186,7 +188,13 @@ def main():
 
 
 def dispatch(args, parser):
-    if args.command == "doctor":
+    if args.command == "measurements":
+        from kernel_forge.measurements import read
+        try:
+            print(json.dumps(read(args.file), indent=2, allow_nan=False))
+        except (OSError, KeyError, TypeError) as exc:
+            raise ValueError(f"Invalid measurements: {exc}") from exc
+    elif args.command == "doctor":
         cmd_doctor(args)
     elif args.command == "init":
         cmd_init(args)
