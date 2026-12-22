@@ -2,19 +2,17 @@
 
 <!-- BEGIN GENERATED PROJECT GUIDE -->
 
-## Purpose and first steps
+## Kernel Forge
 
 Generate CUDA kernel templates and inspect correctness, timing, and modeled Roofline limits.
 
-**Who it is for:** CUDA developers learning or automating kernel generation and performance analysis.
+CUDA-visible device information; generated templates can then be checked and timed on your GPU.
 
-**First task:** Install from the checkout and run `forge doctor --json` before generating a kernel.
+The CLI runs CUDA kernels and recomputes rates from stored GEMM and copy samples. Roofline limits remain modeled estimates.
 
-**What to expect:** CUDA-visible device information; generated templates can then be checked and timed on your GPU.
+[CLI Quickstart](README.md#quick-start)
 
-**Current scope:** The CLI runs CUDA kernels and recomputes rates from stored GEMM and copy samples. Roofline limits remain modeled estimates.
-
-**Start here:** [CLI Quickstart](README.md#quick-start).
+Install from the checkout and run `forge doctor --json` before generating a kernel.
 
 **Related projects:** [cuda-gemm-optimization](https://github.com/zesun33/cuda-gemm-optimization), [cuda-memory-benchmark](https://github.com/zesun33/cuda-memory-benchmark).
 
